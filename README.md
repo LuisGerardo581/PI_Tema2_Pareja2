@@ -96,11 +96,15 @@ Copiar las fotos y el `campo.csv` a `campo/` (y a `MyDrive/PI_Tema2/campo/` para
 
 
 ## Declaración de uso de IA
+Durante el proyecto usamos **Claude** (Anthropic)
+| | |
+|---|---|
+| **Nivel de uso:** | Nivel 2 y 3 |
+| **Porcentage gobal estimado de IA:** | 30% |
 
-Durante el proyecto usamos **Claude** (Anthropic), un asistente de inteligencia artificial, como apoyo para:
-
-- proponer la estructura del notebook y de los módulos `src/`, y escribir partes del código del notebook, la API, la app web y la app de Android;
-- revisar errores al ejecutar en Colab, Docker y Android Studio;
-- redactar borradores de los análisis, el README y el informe a partir de nuestros resultados.
-
-Nosotros ejecutamos todo el código en nuestras cuentas y equipos (Colab, Docker en la computadora y la app en el teléfono), tomamos las fotos de campo, revisamos y corregimos los textos y verificamos que los números del informe salieran de nuestras ejecuciones. Los dos podemos explicar cualquier parte del proyecto.
+| | |
+|-----|-----|
+| **Modelo** | Sonnet 5.5
+| **Seccion** | Parte B
+| **Proposito** | Entender lo que solicita: 1.-Proponer la estructura del notebook y de los módulos `src/`, y escribir partes del código del notebook, la API, la app web y la app de Android, 2.-Revisar errores al ejecutar en Colab, Docker y Android Studio, 3.-Estructura del README e Informe tecnico a partir de nuestras pruebas y resultados   |
+| **Porcentaje** | 30% |
