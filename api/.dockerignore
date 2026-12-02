@@ -1,0 +1,9 @@
+datos/
+pruebas/
+evidencias/
+__pycache__/
+*.pyc
+venv/
+.venv/
+cliente.py
+README.md

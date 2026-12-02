@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hojas de caña · Diagnóstico</title>
+<style>
+  :root {
+    --fondo: #f4f6f1;
+    --tarjeta: #ffffff;
+    --texto: #1f2a1c;
+    --suave: #66705f;
+    --verde: #3d7a35;
+    --verde-claro: #e3efdf;
+    --ambar: #a86b00;
+    --ambar-claro: #fbf0d9;
+    --borde: #dfe4da;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.4;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.4rem; margin: 8px 0 2px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  .sub { color: var(--suave); font-size: 0.9rem; margin: 0 0 12px; }
+  .pestanas { display: flex; gap: 8px; margin-bottom: 16px; }
+  .pestanas button { flex: 1; margin: 0; background: var(--verde-claro); color: var(--verde); }
+  .pestanas button.activa { background: var(--verde); color: white; }
+  .vista { display: none; }
+  .vista.activa { display: block; }
+  .tarjeta {
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  label.boton, button {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+  }
+  label.boton { background: var(--verde-claro); color: var(--verde); border: 2px dashed var(--verde); }
+  button { background: var(--verde); color: white; margin-top: 10px; }
+  button:disabled { background: #a9b5a4; cursor: default; }
+  input[type=file] { display: none; }
+  .campo { display: block; font-size: 0.9rem; color: var(--suave); margin: 0 0 10px; }
+  .campo input, .campo select {
+    display: block; width: 100%; margin-top: 4px; padding: 10px; font-size: 1rem;
+    border: 1px solid var(--borde); border-radius: 8px; background: white; color: var(--texto);
+  }
+  .filtros { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #vista-foto { display: none; width: 100%; max-height: 300px; object-fit: contain; margin-top: 12px; border-radius: 8px; background: #eef0eb; }
+  #resultado { display: none; }
+  .clase { font-size: 1.6rem; font-weight: 700; margin: 0; }
+  .clase.no { color: var(--ambar); }
+  .aviso { background: var(--ambar-claro); color: var(--ambar); padding: 8px 10px; border-radius: 8px; font-size: 0.9rem; margin-top: 8px; }
+  .nota { font-size: 0.85rem; color: var(--suave); margin-top: 10px; }
+  .barra-fila { display: grid; grid-template-columns: 130px 1fr 56px; gap: 8px; align-items: center; font-size: 0.9rem; margin: 6px 0; }
+  .barra { background: #eceee9; border-radius: 6px; height: 12px; overflow: hidden; }
+  .barra div { background: var(--verde); height: 100%; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tiempos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .tiempo { background: #f3f5f0; border-radius: 8px; padding: 8px; text-align: center; }
+  .tiempo b { display: block; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+  .tiempo span { font-size: 0.75rem; color: var(--suave); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { text-align: left; padding: 7px 4px; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+  th { color: var(--suave); font-weight: 600; }
+  td.num, th.num { text-align: right; }
+  .tabla-caja { overflow-x: auto; }
+  .error { color: #b3261e; font-size: 0.9rem; margin-top: 8px; }
+  .fila-titulo { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .fila-titulo button { width: auto; margin: 0; padding: 6px 12px; font-size: 0.85rem; background: var(--verde-claro); color: var(--verde); }
+  .auto { font-size: 0.85rem; color: var(--suave); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Diagnóstico de hojas de caña</h1>
+  <p class="sub" id="info">Cargando datos del modelo...</p>
+
+  <div class="pestanas">
+    <button id="tab-diagnostico" class="activa">Diagnóstico</button>
+    <button id="tab-historial">Historial</button>
+  </div>
+
+  <!-- ================= Vista 1: Diagnostico ================= -->
+  <div class="vista activa" id="vista-diagnostico">
+    <section class="tarjeta">
+      <h2>1. Foto de la hoja</h2>
+      <label class="campo">Parcela
+        <input id="parcela" maxlength="40" placeholder="Por ejemplo: El Naranjo 3">
+      </label>
+      <label class="boton" for="foto">Elegir o tomar foto</label>
+      <input type="file" id="foto" accept="image/*">
+      <p class="nota">Que la hoja ocupe casi toda la foto, con buena luz y sin moverse.</p>
+      <img id="vista-foto" alt="Foto elegida">
+      <button id="enviar" disabled>Clasificar</button>
+      <p class="error" id="error"></p>
+    </section>
+
+    <section class="tarjeta" id="resultado">
+      <h2>2. Resultado</h2>
+      <p class="clase" id="clase"></p>
+      <div id="aviso"></div>
+      <div id="barras"></div>
+      <div class="tiempos">
+        <div class="tiempo"><b id="t-total">-</b><span>total (ms)</span></div>
+        <div class="tiempo"><b id="t-servidor">-</b><span>cómputo en la computadora (ms)</span></div>
+        <div class="tiempo"><b id="t-red">-</b><span>red y envío (ms)</span></div>
+      </div>
+      <p class="nota" id="promedio"></p>
+      <p class="nota">Este resultado es un apoyo. Antes de aplicar un tratamiento, confírmalo con un técnico o agrónomo.</p>
+    </section>
+  </div>
+
+  <!-- ================= Vista 2: Historial ================= -->
+  <div class="vista" id="vista-historial">
+    <section class="tarjeta">
+      <div class="filtros">
+        <label class="campo">Fecha del diagnóstico
+          <input type="date" id="filtro-fecha">
+        </label>
+        <label class="campo">Parcela
+          <select id="filtro-parcela"><option value="">Todas</option></select>
+        </label>
+      </div>
+      <div class="fila-titulo">
+        <label class="auto"><input type="checkbox" id="auto" checked> Actualizar cada 10 s</label>
+        <button id="recargar">Actualizar</button>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Resumen por parcela</h2>
+      <div class="tabla-caja">
+        <table>
+          <thead id="resumen-cabeza"></thead>
+          <tbody id="resumen"><tr><td>Cargando...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Diagnósticos</h2>
+      <p class="sub" id="conteo"></p>
+      <div class="tabla-caja">
+        <table>
+          <thead><tr><th>#</th><th>Diagnóstico</th><th>Recibido</th><th>Origen</th><th>Parcela</th><th>Clase</th><th class="num">Confianza</th></tr></thead>
+          <tbody id="historial"><tr><td colspan="7">Cargando...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+  // los nombres en espanol se toman del config.json (via /info)
+  let nombres = { "no concluyente": "No concluyente" };
+  let clases = [];
+  let umbral = null;
+  const nombre = c => nombres[c] || c;
+  const medidas = [];   // tiempos de esta sesion para sacar promedios
+
+  // evita que un texto escrito por alguien se interprete como HTML
+  const limpio = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // ---------- pestanas ----------
+  function mostrarVista(cual) {
+    for (const v of ["diagnostico", "historial"]) {
+      document.getElementById("vista-" + v).classList.toggle("activa", v === cual);
+      document.getElementById("tab-" + v).classList.toggle("activa", v === cual);
+    }
+    if (cual === "historial") cargarHistorial();
+  }
+  document.getElementById("tab-diagnostico").onclick = () => mostrarVista("diagnostico");
+  document.getElementById("tab-historial").onclick = () => mostrarVista("historial");
+
+  // ---------- recordar la parcela en este navegador ----------
+  const campoParcela = document.getElementById("parcela");
+  try { campoParcela.value = localStorage.getItem("parcela") || ""; } catch (e) {}
+  campoParcela.addEventListener("change", () => {
+    try { localStorage.setItem("parcela", campoParcela.value.trim()); } catch (e) {}
+  });
+
+  async function cargarInfo() {
+    try {
+      const r = await fetch("/info");
+      const d = await r.json();
+      umbral = d.umbral;
+      clases = d.clases;
+      d.clases.forEach((c, i) => nombres[c] = d.clases_es[i]);
+      const exact = d.exactitud_prueba ? ` · exactitud en prueba ${(d.exactitud_prueba * 100).toFixed(1)} %` : "";
+      document.getElementById("info").textContent =
+        `${d.nombre} · ${d.archivo} · imagen ${d.tam_imagen[0]}×${d.tam_imagen[1]} · umbral ${d.umbral}${exact}`;
+    } catch (e) {
+      document.getElementById("info").textContent = "No se pudo conectar con el servicio.";
+    }
+  }
+
+  // ---------- vista Diagnostico ----------
+  const campoFoto = document.getElementById("foto");
+  const vistaFoto = document.getElementById("vista-foto");
+  const botonEnviar = document.getElementById("enviar");
+  const textoError = document.getElementById("error");
+
+  campoFoto.addEventListener("change", () => {
+    const archivo = campoFoto.files[0];
+    textoError.textContent = "";
+    if (!archivo) return;
+    vistaFoto.src = URL.createObjectURL(archivo);
+    vistaFoto.style.display = "block";
+    botonEnviar.disabled = false;
+  });
+
+  botonEnviar.addEventListener("click", async () => {
+    const archivo = campoFoto.files[0];
+    if (!archivo) return;
+    botonEnviar.disabled = true;
+    botonEnviar.textContent = "Clasificando...";
+    textoError.textContent = "";
+
+    const formulario = new FormData();
+    formulario.append("imagen", archivo);
+    formulario.append("origen", /Android|iPhone|iPad/i.test(navigator.userAgent) ? "web-telefono" : "web-pc");
+    formulario.append("parcela", campoParcela.value.trim() || "sin parcela");
+
+    try {
+      const inicio = performance.now();
+      const r = await fetch("/predecir", { method: "POST", body: formulario });
+      const d = await r.json();
+      const total = performance.now() - inicio;
+      if (!r.ok) throw new Error(d.detail || ("Error " + r.status));
+      mostrarResultado(d, total);
+    } catch (e) {
+      textoError.textContent = "No se pudo clasificar: " + e.message;
+    }
+    botonEnviar.disabled = false;
+    botonEnviar.textContent = "Clasificar";
+  });
+
+  function mostrarResultado(d, total) {
+    document.getElementById("resultado").style.display = "block";
+    const clase = document.getElementById("clase");
+    clase.textContent = d.concluyente
+      ? `${nombre(d.clase)} (${(d.confianza * 100).toFixed(1)} %)`
+      : "No concluyente";
+    clase.className = d.concluyente ? "clase" : "clase no";
+
+    document.getElementById("aviso").innerHTML = d.concluyente ? "" :
+      `<p class="aviso">La confianza (${(d.confianza * 100).toFixed(1)} %) es menor que el umbral (${(umbral * 100).toFixed(0)} %).
+       Lo más probable sería ${nombre(d.clase_probable)}. Prueba con otra foto, más cerca y con buena luz.</p>`;
+
+    const orden = Object.entries(d.probabilidades).sort((a, b) => b[1] - a[1]);
+    document.getElementById("barras").innerHTML = orden.map(([c, p]) => `
+      <div class="barra-fila">
+        <span>${nombre(c)}</span>
+        <div class="barra"><div style="width:${(p * 100).toFixed(1)}%"></div></div>
+        <span class="num">${(p * 100).toFixed(1)} %</span>
+      </div>`).join("");
+
+    const red = Math.max(total - d.tiempo_ms, 0);
+    document.getElementById("t-total").textContent = total.toFixed(0);
+    document.getElementById("t-servidor").textContent = d.tiempo_ms.toFixed(1);
+    document.getElementById("t-red").textContent = red.toFixed(0);
+
+    medidas.push({ total, servidor: d.tiempo_ms });
+    const prom = campo => medidas.reduce((s, m) => s + m[campo], 0) / medidas.length;
+    document.getElementById("promedio").textContent =
+      `Promedio de ${medidas.length} foto(s) en esta sesión: total ${prom("total").toFixed(0)} ms, ` +
+      `cómputo ${prom("servidor").toFixed(1)} ms.` + (d.primera_inferencia ? " (Esta fue la primera inferencia del servicio.)" : "");
+  }
+
+  // ---------- vista Historial ----------
+  const filtroFecha = document.getElementById("filtro-fecha");
+  const filtroParcela = document.getElementById("filtro-parcela");
+
+  async function cargarHistorial() {
+    const fecha = filtroFecha.value;
+    const parcela = filtroParcela.value;
+    const q = new URLSearchParams({ limite: 300 });
+    if (fecha) q.set("fecha", fecha);
+    if (parcela) q.set("parcela", parcela);
+    try {
+      const [r1, r2] = await Promise.all([
+        fetch("/resultados?" + q.toString()),
+        fetch("/resumen" + (fecha ? "?fecha=" + fecha : ""))
+      ]);
+      pintarTabla(await r1.json());
+      pintarResumen(await r2.json(), parcela);
+    } catch (e) {
+      document.getElementById("historial").innerHTML = `<tr><td colspan="7">No se pudo leer el historial.</td></tr>`;
+    }
+  }
+
+  function pintarTabla(filas) {
+    const cuerpo = document.getElementById("historial");
+    document.getElementById("conteo").textContent = `${filas.length} diagnóstico(s)`;
+    if (filas.length === 0) {
+      cuerpo.innerHTML = `<tr><td colspan="7">No hay diagnósticos con estos filtros.</td></tr>`;
+      return;
+    }
+    cuerpo.innerHTML = filas.map(f => `
+      <tr>
+        <td>${f.id}</td>
+        <td>${f.fecha_diagnostico.slice(0, 16)}</td>
+        <td>${f.fecha_recibido.slice(5, 16)}</td>
+        <td>${limpio(f.origen)}</td>
+        <td>${limpio(f.parcela)}</td>
+        <td>${nombre(f.clase)}</td>
+        <td class="num">${(f.confianza * 100).toFixed(1)} %</td>
+      </tr>`).join("");
+  }
+
+  function pintarResumen(parcelas, elegida) {
+    // actualizar la lista de parcelas del filtro sin perder la que estaba elegida
+    filtroParcela.innerHTML = `<option value="">Todas</option>` +
+      parcelas.map(p => `<option ${p.parcela === elegida ? "selected" : ""}>${limpio(p.parcela)}</option>`).join("");
+
+    const columnas = [...clases, "no concluyente"];
+    document.getElementById("resumen-cabeza").innerHTML =
+      `<tr><th>Parcela</th>${columnas.map(c => `<th class="num">${nombre(c)}</th>`).join("")}<th class="num">Total</th><th>Último</th></tr>`;
+    const cuerpo = document.getElementById("resumen");
+    const visibles = elegida ? parcelas.filter(p => p.parcela === elegida) : parcelas;
+    if (visibles.length === 0) {
+      cuerpo.innerHTML = `<tr><td colspan="${columnas.length + 3}">Sin datos.</td></tr>`;
+      return;
+    }
+    cuerpo.innerHTML = visibles.map(p => `
+      <tr>
+        <td>${limpio(p.parcela)}</td>
+        ${columnas.map(c => `<td class="num">${p.por_clase[c] || ""}</td>`).join("")}
+        <td class="num"><b>${p.total}</b></td>
+        <td>${p.ultima.slice(5, 16)}</td>
+      </tr>`).join("");
+  }
+
+  filtroFecha.addEventListener("change", cargarHistorial);
+  filtroParcela.addEventListener("change", cargarHistorial);
+  document.getElementById("recargar").addEventListener("click", cargarHistorial);
+
+  // para la demostracion: los telefonos envian y la tabla se actualiza sola
+  setInterval(() => {
+    const enHistorial = document.getElementById("vista-historial").classList.contains("activa");
+    if (enHistorial && document.getElementById("auto").checked) cargarHistorial();
+  }, 10000);
+
+  cargarInfo();
+</script>
+</body>
+</html>
