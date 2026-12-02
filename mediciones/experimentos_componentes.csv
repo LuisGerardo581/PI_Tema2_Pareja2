@@ -1,0 +1,7 @@
+experimento,parametros,acc_ent,acc_val,diferencia,mejor_epoca,epocas,s_por_epoca
+Base,23909,0.663,0.6801,-0.0172,30,30,2.19
+Sin MaxPooling,23909,0.6345,0.6599,-0.0254,30,30,2.38
+"Menos filtros (8,16,32)",6197,0.5962,0.634,-0.0378,30,30,2.22
+Sin Dropout,23909,0.6592,0.6686,-0.0093,30,30,2.44
+Sin aumento de datos,23909,0.6456,0.6686,-0.0229,30,30,0.79
+Imagen de 64x64,23909,0.6246,0.6744,-0.0497,30,30,0.72

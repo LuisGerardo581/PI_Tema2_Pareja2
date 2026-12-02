@@ -1,0 +1,4 @@
+archivo,tamano_KB,exactitud,f1_macro,misma_clase_que_keras_%,primera_ms,ms_por_imagen
+modelo.keras,21282.2,0.8761,0.8764,100.0,317.0,289.45
+modelo.tflite,8704.9,0.8761,0.8764,100.0,9.2,11.18
+modelo_q.tflite,2477.3,0.8876,0.8862,95.68,31.4,22.85

@@ -1,0 +1,4 @@
+archivo,tamano_KB,exactitud,f1_macro,misma_clase_que_keras_%,ms_por_imagen
+modelo_mitigado.keras,21276.5,0.8818,0.8812,100.0,
+despliegue/modelo.tflite,8704.9,0.8818,0.8812,100.0,8.74
+despliegue/modelo_q.tflite,2477.3,0.8847,0.8853,97.41,23.1

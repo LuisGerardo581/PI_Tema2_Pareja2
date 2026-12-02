@@ -1,0 +1,5 @@
+framework,dispositivo,primera_s,s_por_epoca
+Keras,CPU,39.84,29.97
+Keras,GPU,9.58,2.08
+PyTorch,CPU,17.09,17.55
+PyTorch,GPU,0.84,0.74

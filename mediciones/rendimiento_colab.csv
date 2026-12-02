@@ -1,0 +1,5 @@
+modelo,exactitud,f1_macro,parametros,archivo,tamano_KB,cpu_primera_ms,cpu_ms,gpu_primera_ms,gpu_ms
+scikit-learn (A),0.7493,0.7449,,modelos/clasificador_base_sklearn.joblib,18980.9,105.3,62.02,,
+CNN base Keras,0.6599,0.6467,23909.0,modelos/modelo_base.keras,321.5,62.6,17.67,480.3,9.06
+CNN base PyTorch,0.6484,0.6401,23909.0,modelos/modelo_base.pt,97.4,22.8,2.38,59.7,0.74
+MobileNetV2 Keras,0.8761,0.8764,2264389.0,modelos/modelo.keras,21282.2,317.0,289.45,430.8,168.64
