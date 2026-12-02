@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+api/datos/
+movil/CanaPareja2/.gradle/
+movil/CanaPareja2/build/
+movil/CanaPareja2/app/build/
+movil/CanaPareja2/local.properties
+movil/CanaPareja2/.idea/
+.DS_Store
+movil/CanaPareja2/.kotlin/
