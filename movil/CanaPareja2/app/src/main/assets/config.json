@@ -1,0 +1,48 @@
+{
+    "proyecto": "Proyecto integrador - Tema 2 - Pareja 2",
+    "nombre": "MobileNetV2 hojas de cana (mitigado con aumento dirigido)",
+    "version": "1.1",
+    "clases": [
+        "Healthy",
+        "Mosaic",
+        "RedRot",
+        "Rust",
+        "Yellow"
+    ],
+    "clases_es": [
+        "Sana",
+        "Mosaico",
+        "Pudrición roja",
+        "Roya",
+        "Amarillamiento"
+    ],
+    "n_clases": 5,
+    "tam_imagen": [
+        224,
+        224
+    ],
+    "canales": 3,
+    "orden_canales": "RGB",
+    "redimensionar": "tf.image.resize bilineal (sin conservar proporcion)",
+    "normalizacion": {
+        "operacion": "pixel / 255.0",
+        "rango": [
+            0.0,
+            1.0
+        ],
+        "nota": "el modelo pasa internamente a -1..1 para MobileNetV2"
+    },
+    "umbral": 0.55,
+    "archivos": {
+        "tflite": "modelo.tflite",
+        "tflite_cuantizado": "modelo_q.tflite"
+    },
+    "exactitud_prueba": {
+        "modelo_mitigado.keras": 0.8818,
+        "despliegue/modelo.tflite": 0.8818,
+        "despliegue/modelo_q.tflite": 0.8847
+    },
+    "semilla": 202,
+    "version_tensorflow": "2.21.0",
+    "fecha": "2026-12-01 04:36"
+}
