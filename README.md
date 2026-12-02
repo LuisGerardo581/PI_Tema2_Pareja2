@@ -80,6 +80,21 @@ Copiar las fotos y el `campo.csv` a `campo/` (y a `MyDrive/PI_Tema2/campo/` para
 
 **Sugarcane Leaf Disease Dataset**, Daphal, S. D. y Koli, S. M. (2022), Savitribai Phule Pune University. Mendeley Data, V1, doi: 10.17632/9424skmnrk.1. Licencia **CC BY 4.0**, que permite usarlo y modificarlo dando crédito a los autores. Usamos la copia de Kaggle (2 521 imágenes JPEG).
 
+
+## Distribución del trabajo
+
+| Parte | Responsable principal |
+|---|---|
+| Parte A (problemas a mano) | Ambos |
+| Datos, limpieza y división | Luis |
+| Análisis de la CNN, umbral y tolerancia (Cómputo Suave) | Marisol |
+| Keras, PyTorch y scikit-learn (Programación para IA) | Luis |
+| Sesgos, mitigación y Grad-CAM (Modelos de Aprendizaje Automático) | Marisol |
+| API, app web y Docker | Luis |
+| App móvil, pruebas en el teléfono y fotos de campo | Marisol |
+| Informe y presentación | Ambos |
+
+
 ## Declaración de uso de IA
 
 Durante el proyecto usamos **Claude** (Anthropic), un asistente de inteligencia artificial, como apoyo para:
