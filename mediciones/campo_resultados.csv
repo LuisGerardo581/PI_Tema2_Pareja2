@@ -1,0 +1,49 @@
+modelo,version,archivo,clase_real,clase_probable,confianza,respuesta,correcta_probable
+modelo.tflite,original,campo_01.jpg,Mosaic,Rust,0.4924,no concluyente,False
+modelo.tflite,original,campo_02.jpg,Yellow,Yellow,0.9676,Yellow,True
+modelo.tflite,original,campo_03.jpg,Mosaic,Mosaic,0.85,Mosaic,True
+modelo.tflite,original,campo_04.jpg,Yellow,Rust,0.8668,Rust,False
+modelo.tflite,original,campo_05.jpg,Yellow,RedRot,0.813,RedRot,False
+modelo.tflite,original,campo_06.jpg,RedRot,Rust,0.9855,Rust,False
+modelo.tflite,original,campo_07.jpg,desconocida,RedRot,0.9471,RedRot,
+modelo.tflite,original,campo_08.jpg,Rust,Rust,0.9753,Rust,True
+modelo.tflite,original,campo_09.jpg,RedRot,RedRot,0.6269,RedRot,True
+modelo.tflite,original,campo_10.jpg,Healthy,Mosaic,0.9556,Mosaic,False
+modelo.tflite,original,campo_11.jpg,RedRot,Mosaic,0.3716,no concluyente,False
+modelo.tflite,original,campo_12.jpg,Mosaic,Mosaic,0.9677,Mosaic,True
+modelo.tflite,recorte,campo_01.jpg,Mosaic,Mosaic,0.9358,Mosaic,True
+modelo.tflite,recorte,campo_02.jpg,Yellow,Yellow,0.9841,Yellow,True
+modelo.tflite,recorte,campo_03.jpg,Mosaic,Mosaic,0.7927,Mosaic,True
+modelo.tflite,recorte,campo_04.jpg,Yellow,Mosaic,0.924,Mosaic,False
+modelo.tflite,recorte,campo_05.jpg,Yellow,Yellow,0.9803,Yellow,True
+modelo.tflite,recorte,campo_06.jpg,RedRot,Rust,0.9619,Rust,False
+modelo.tflite,recorte,campo_07.jpg,desconocida,Yellow,0.3832,no concluyente,
+modelo.tflite,recorte,campo_08.jpg,Rust,Yellow,0.5299,no concluyente,False
+modelo.tflite,recorte,campo_09.jpg,RedRot,RedRot,0.827,RedRot,True
+modelo.tflite,recorte,campo_10.jpg,Healthy,Mosaic,0.662,Mosaic,False
+modelo.tflite,recorte,campo_11.jpg,RedRot,RedRot,0.5586,RedRot,True
+modelo.tflite,recorte,campo_12.jpg,Mosaic,Mosaic,0.8706,Mosaic,True
+modelo_q.tflite,original,campo_01.jpg,Mosaic,Rust,0.4915,no concluyente,False
+modelo_q.tflite,original,campo_02.jpg,Yellow,Yellow,0.9641,Yellow,True
+modelo_q.tflite,original,campo_03.jpg,Mosaic,Mosaic,0.8814,Mosaic,True
+modelo_q.tflite,original,campo_04.jpg,Yellow,Rust,0.8497,Rust,False
+modelo_q.tflite,original,campo_05.jpg,Yellow,RedRot,0.8392,RedRot,False
+modelo_q.tflite,original,campo_06.jpg,RedRot,Rust,0.985,Rust,False
+modelo_q.tflite,original,campo_07.jpg,desconocida,RedRot,0.9541,RedRot,
+modelo_q.tflite,original,campo_08.jpg,Rust,Rust,0.9606,Rust,True
+modelo_q.tflite,original,campo_09.jpg,RedRot,RedRot,0.7583,RedRot,True
+modelo_q.tflite,original,campo_10.jpg,Healthy,Mosaic,0.9329,Mosaic,False
+modelo_q.tflite,original,campo_11.jpg,RedRot,RedRot,0.436,no concluyente,True
+modelo_q.tflite,original,campo_12.jpg,Mosaic,Mosaic,0.9314,Mosaic,True
+modelo_q.tflite,recorte,campo_01.jpg,Mosaic,Mosaic,0.9143,Mosaic,True
+modelo_q.tflite,recorte,campo_02.jpg,Yellow,Yellow,0.9829,Yellow,True
+modelo_q.tflite,recorte,campo_03.jpg,Mosaic,Mosaic,0.8446,Mosaic,True
+modelo_q.tflite,recorte,campo_04.jpg,Yellow,Mosaic,0.9035,Mosaic,False
+modelo_q.tflite,recorte,campo_05.jpg,Yellow,Yellow,0.9714,Yellow,True
+modelo_q.tflite,recorte,campo_06.jpg,RedRot,Rust,0.9648,Rust,False
+modelo_q.tflite,recorte,campo_07.jpg,desconocida,Yellow,0.4177,no concluyente,
+modelo_q.tflite,recorte,campo_08.jpg,Rust,Yellow,0.6223,Yellow,False
+modelo_q.tflite,recorte,campo_09.jpg,RedRot,RedRot,0.8532,RedRot,True
+modelo_q.tflite,recorte,campo_10.jpg,Healthy,Mosaic,0.5065,no concluyente,False
+modelo_q.tflite,recorte,campo_11.jpg,RedRot,RedRot,0.6297,RedRot,True
+modelo_q.tflite,recorte,campo_12.jpg,Mosaic,Mosaic,0.8203,Mosaic,True
