@@ -1,13 +1,15 @@
 # Diagnóstico de enfermedades foliares de la caña de azúcar con una CNN
 
-**Proyecto integrador · Tema 2 · Pareja 2** · Ingeniería en Inteligencia Artificial · Instituto Tecnológico de Ciudad Valles · agosto–diciembre 2026
+**Proyecto integrador · Tema 2** · Ingeniería en Inteligencia Artificial · Instituto Tecnológico de Ciudad Valles 
 
-| Integrante | Número de control |
+| | |
 |---|---|
-| Marisol Rivera Correa | 24690123 |
-| Luis Gerardo Moctezuma Avila | 24690682 |
-
-Materias: Cómputo Suave (U4) · Programación para IA (U5) · Modelos de Aprendizaje Automático (U4) · Arquitectura de Computadoras para IA (U4). Docente: Dr. Alfredo Barrón Rodríguez.
+| **Integrante** | Marisol Rivera Correa 24690123 |
+| **Integrante** | Luis Gerardo Moctezuma Avila 24690682 |
+| **Fecha** | Diciembre de 2026 |
+| **Profesor** | Dr. Alfredo Barrón Rodríguez |
+|**Pareja:** | 2 |
+|**Materias:** | Cómputo Suave · Programación para IA · Modelos de Aprendizaje Automático · Arquitectura de Computadoras para IA |
 
 ---
 
