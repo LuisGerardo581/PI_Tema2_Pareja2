@@ -1,0 +1,13 @@
+parcela_app,foto_campo,respuesta_app,confianza_app,respuesta_computadora,confianza_computadora,coincide
+Campo 01,campo_01.jpg,no concluyente,50.7,no concluyente,49.2,si
+Campo 02,campo_02.jpg,Yellow,96.2,Yellow,96.8,si
+Campo 03,campo_03.jpg,Mosaic,85.0,Mosaic,85.0,si
+Campo 04,campo_04.jpg,Rust,86.2,Rust,86.7,si
+Campo 05,campo_05.jpg,RedRot,80.8,RedRot,81.3,si
+Campo 06,campo_06.jpg,Rust,98.7,Rust,98.6,si
+Campo 07,campo_07.jpg,RedRot,94.5,RedRot,94.7,si
+Campo 08,campo_08.jpg,Rust,97.5,Rust,97.5,si
+Campo 09,campo_09.jpg,RedRot,59.6,RedRot,62.7,si
+Campo 10,campo_10.jpg,Mosaic,95.4,Mosaic,95.6,si
+Campo 11,campo_11.jpg,no concluyente,36.2,no concluyente,37.2,si
+Campo 12,campo_12.jpg,Mosaic,96.5,Mosaic,96.8,si
