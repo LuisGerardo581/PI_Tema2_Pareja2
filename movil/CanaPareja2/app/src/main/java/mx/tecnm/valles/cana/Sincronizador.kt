@@ -19,8 +19,9 @@ object Sincronizador {
         val conexion = url.openConnection() as HttpURLConnection
         try {
             conexion.requestMethod = "POST"
-            conexion.connectTimeout = 3000
-            conexion.readTimeout = 5000
+            // Render (plan gratuito) se duerme y tarda hasta ~50 s en despertar, por eso esperamos mas
+            conexion.connectTimeout = 15000
+            conexion.readTimeout = 60000
             conexion.doOutput = true
             conexion.setRequestProperty("Content-Type", "application/json; charset=utf-8")
 

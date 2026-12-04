@@ -11,22 +11,53 @@
         android:orientation="vertical"
         android:padding="16dp">
 
+        <!-- Manteniendo presionado el titulo se muestran u ocultan las opciones tecnicas -->
         <TextView
+            android:id="@+id/txtTitulo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
             android:text="Hojas de caña"
             android:textColor="#1F2A1C"
             android:textSize="24sp"
             android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/txtInfo"
+        <!-- Opciones tecnicas: ocultas para el productor; solo las usamos nosotros -->
+        <LinearLayout
+            android:id="@+id/panelTecnico"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:text="Cargando modelo..."
-            android:textColor="#66705F"
-            android:textSize="14sp" />
+            android:background="#E6EAE2"
+            android:orientation="vertical"
+            android:padding="10dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/txtInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cargando modelo..."
+                android:textColor="#66705F"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Dirección de la computadora (API)"
+                android:textColor="#66705F"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/edtUrl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="https://cana-api-pareja2.onrender.com"
+                android:importantForAutofill="no"
+                android:inputType="textUri"
+                android:singleLine="true" />
+        </LinearLayout>
 
         <TextView
             android:layout_width="wrap_content"
@@ -104,26 +135,10 @@
             android:textColor="#33402F"
             android:textSize="14sp" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Dirección de la computadora (API)"
-            android:textColor="#66705F"
-            android:textSize="13sp" />
-
-        <EditText
-            android:id="@+id/edtUrl"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="http://192.168.1.71:8000"
-            android:importantForAutofill="no"
-            android:inputType="textUri"
-            android:singleLine="true" />
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
             android:orientation="horizontal">
 
             <Button

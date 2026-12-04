@@ -37,4 +37,8 @@ Viene de nuestra app de la Práctica 4, que a su vez parte del ejemplo oficial d
 
 ## Configurar la dirección de la API
 
-En el campo **"Dirección de la computadora (API)"** se escribe `http://IP-DE-LA-COMPUTADORA:8000`, por ejemplo `http://192.168.1.71:8000`. El teléfono y la computadora deben estar en la misma red Wi-Fi. En el teléfono, `localhost` es el propio teléfono, por eso se usa la IP. El `AndroidManifest.xml` trae `usesCleartextTraffic="true"` porque la API de la red local usa `http`.
+Para que el productor solo vea lo que necesita, los datos técnicos (modelo, umbral, tiempo de carga) y el campo **"Dirección de la computadora (API)"** están ocultos. Se muestran **manteniendo presionado el título "Hojas de caña"**, y se vuelven a ocultar de la misma forma.
+
+Por defecto la app sincroniza con la API en Render: `https://cana-api-pareja2.onrender.com`. Para usar la computadora de la red local se escribe `http://IP-DE-LA-COMPUTADORA:8000`, por ejemplo `http://192.168.1.71:8000`, con el teléfono y la computadora en la misma red Wi-Fi. En el teléfono, `localhost` es el propio teléfono, por eso se usa la IP. El `AndroidManifest.xml` trae `usesCleartextTraffic="true"` porque la API de la red local usa `http`.
+
+Como Render (plan gratuito) se duerme después de 15 minutos sin uso, la app espera hasta 60 segundos la respuesta al sincronizar.

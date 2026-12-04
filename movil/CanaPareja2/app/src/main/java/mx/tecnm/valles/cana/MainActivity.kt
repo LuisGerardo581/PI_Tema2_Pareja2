@@ -41,7 +41,8 @@ class MainActivity : Activity() {
         private const val PEDIR_CAMARA = 1
         private const val FOTO_CAMARA = 2
         private const val FOTO_GALERIA = 3
-        private const val URL_POR_DEFECTO = "http://192.168.1.71:8000"
+        // por defecto se sincroniza con la API en Render (nube); se puede cambiar en las opciones tecnicas
+        private const val URL_POR_DEFECTO = "https://cana-api-pareja2.onrender.com"
         private const val TAG = "CanaPareja2"
     }
 
@@ -51,6 +52,7 @@ class MainActivity : Activity() {
     private var archivoCamara: File? = null       // donde la camara guarda la foto completa
 
     private lateinit var txtInfo: TextView
+    private lateinit var panelTecnico: LinearLayout
     private lateinit var edtParcela: EditText
     private lateinit var imgFoto: ImageView
     private lateinit var txtClase: TextView
@@ -67,6 +69,7 @@ class MainActivity : Activity() {
         setContentView(R.layout.activity_main)
 
         txtInfo = findViewById(R.id.txtInfo)
+        panelTecnico = findViewById(R.id.panelTecnico)
         edtParcela = findViewById(R.id.edtParcela)
         imgFoto = findViewById(R.id.imgFoto)
         txtClase = findViewById(R.id.txtClase)
@@ -88,7 +91,8 @@ class MainActivity : Activity() {
 
         // la direccion de la API y la parcela se guardan para no escribirlas cada vez
         val ajustes = getSharedPreferences("ajustes", Context.MODE_PRIVATE)
-        edtUrl.setText(ajustes.getString("url_api", URL_POR_DEFECTO))
+        val urlGuardada = ajustes.getString("url_api", "").orEmpty()
+        edtUrl.setText(if (urlGuardada.isEmpty()) URL_POR_DEFECTO else urlGuardada)
         edtParcela.setText(ajustes.getString("parcela", ""))
 
         // si la app se cerro mientras la camara estaba abierta, recuperamos el archivo
@@ -101,6 +105,19 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.btnGaleria).setOnClickListener { abrirGaleria() }
         btnSincronizar.setOnClickListener { sincronizar() }
         btnMedir.setOnClickListener { medirTiempos() }
+
+        // Las opciones tecnicas (datos del modelo y direccion de la API) estan ocultas para que
+        // el productor solo vea lo que necesita. Se muestran manteniendo presionado el titulo.
+        findViewById<TextView>(R.id.txtTitulo).setOnLongClickListener {
+            mostrarOpcionesTecnicas(panelTecnico.visibility != View.VISIBLE)
+            true
+        }
+    }
+
+    private fun mostrarOpcionesTecnicas(mostrar: Boolean) {
+        panelTecnico.visibility = if (mostrar) View.VISIBLE else View.GONE
+        if (!mostrar) guardarAjustes()
+        avisar(if (mostrar) "Opciones técnicas visibles" else "Opciones técnicas ocultas")
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -279,7 +296,8 @@ class MainActivity : Activity() {
     // ---------------- sincronizar con la API (nodo de niebla) ----------------
 
     private fun sincronizar() {
-        val url = edtUrl.text.toString().trim()
+        // si el campo quedo vacio usamos la direccion de Render
+        val url = edtUrl.text.toString().trim().ifEmpty { URL_POR_DEFECTO }
         guardarAjustes()
 
         val pendientes = historial.filter { !it.enviado }
@@ -317,7 +335,7 @@ class MainActivity : Activity() {
                 btnSincronizar.isEnabled = true
 
                 if (sinConexion && enviados.isEmpty()) {
-                    avisar("Sin conexión con la computadora. Los diagnósticos siguen pendientes.")
+                    avisar("Sin conexión. Los diagnósticos se guardan y se envían cuando haya Internet.")
                 } else if (sinConexion) {
                     avisar("Se enviaron ${enviados.size}, pero se perdió la conexión")
                 } else {
