@@ -108,3 +108,14 @@ Durante el proyecto usamos **Claude** (Anthropic)
 | **Seccion** | Parte B
 | **Proposito** | Entender lo que solicita: 1.-Proponer la estructura del notebook y de los módulos `src/`, y escribir partes del código del notebook, la API, la app web y la app de Android, 2.-Revisar errores al ejecutar en Colab, Docker y Android Studio, 3.-Estructura del README e Informe tecnico a partir de nuestras pruebas y resultados   |
 | **Porcentaje** | 30% |
+
+## Servicio en la nube
+
+La API también está desplegada en Render (plan gratuito), con la misma imagen de Docker:
+https://cana-api-pareja2.onrender.com
+
+Si no se usa durante 15 minutos se duerme, y la primera vez tarda unos 50 segundos en abrir. El historial se borra cuando el servicio se reinicia.
+
+## Informe y presentación
+
+Están en la carpeta `Informe/`.
